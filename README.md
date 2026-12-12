@@ -94,11 +94,12 @@ SHAPE_SHIFT_BROWSER=/path/to/chrome npm test
 ## Source layout
 
 ```
-index.html          the whole game, bundled into one file
-src/game.js         game loop, rendering, input
-src/levels.js       the 8 level definitions
-test/test.mjs       35-assertion acceptance suite (CDP-driven)
-test/serve.mjs      tiny static server, no dependencies
+index.html      the whole game, bundled into one file
+game.js         game loop, rendering, input
+levels.js       the 8 level definitions
+test.mjs        35-assertion acceptance suite (CDP-driven)
+serve.mjs       tiny static server, no dependencies
+run.mjs         npm test entry point: serves, tests, exits
 ```
 
 ## Known limitation

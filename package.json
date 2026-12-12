@@ -5,8 +5,8 @@
   "type": "module",
   "private": true,
   "scripts": {
-    "start": "node test/serve.mjs",
-    "test": "node test/run.mjs"
+    "start": "node serve.mjs",
+    "test": "node run.mjs"
   },
   "keywords": ["game", "accessibility", "colorblind", "canvas", "puzzle"],
   "license": "MIT"

@@ -1,6 +1,6 @@
 /**
  * Runs the acceptance suite: starts a local server, waits for it,
- * runs test/test.mjs, then shuts the server down.
+ * runs test.mjs, then shuts the server down.
  *
  * Usage: npm test
  */
@@ -18,7 +18,6 @@ const server = spawn(process.execPath, [join(HERE, 'serve.mjs'), String(PORT)], 
   stdio: 'inherit',
 });
 
-// wait for the server
 let ready = false;
 for (let i = 0; i < 40; i++) {
   await sleep(250);

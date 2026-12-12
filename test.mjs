@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Shape Shift 自动化验收测试
  *
  * 自带浏览器生命周期：自己启动无头 Edge、自己关掉，不触碰用户已开的浏览器窗口。
@@ -133,7 +133,7 @@ try {
     levels: typeof LEVELS !== 'undefined' ? LEVELS.length : -1,
     canvas: (()=>{const c=document.getElementById('game');return c?c.width+'x'+c.height:null})()
   })`));
-  rec('页面加载', boot.href.includes('8765') && boot.scene === 'title',
+  rec('页面加载', boot.href === GAME_URL && boot.scene === 'title',
       `scene=${boot.scene} canvas=${boot.canvas}`);
   rec('关卡数据', boot.levels === 8, `levels=${boot.levels}`);
   rec('标题页无异常', errs.length === 0, errs[0] || '');

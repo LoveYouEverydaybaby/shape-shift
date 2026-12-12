@@ -1,13 +1,13 @@
 /**
  * Minimal static server for the game — no dependencies.
- * Usage: node test/serve.mjs [port]
+ * Usage: node serve.mjs [port]
  */
 import http from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { extname, join, normalize, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const ROOT = dirname(fileURLToPath(import.meta.url));
 const PORT = Number(process.argv[2] || process.env.PORT || 8765);
 
 const MIME = {
