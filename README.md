@@ -1,0 +1,62 @@
+# Shape Shift
+
+A small puzzle game where **shape is identity**, built so that it stays fully playable when you remove color entirely.
+
+## The idea
+
+Most games carry critical information in color — red is dangerous, green is safe, yellow is a hazard zone. For people with color vision deficiency that is not "less pretty", it is **information loss**. Roughly 300 million people have some form of color blindness.
+
+Shape Shift removes the color channel and puts the meaning into **geometry** instead:
+
+| Shape | Ability | Cost |
+|---|---|---|
+| Square | Push crates, hold pressure plates | Slow |
+| Triangle | Smash fragile walls | Takes double damage |
+| Circle | Pass through spikes and narrow gaps | Cannot push anything |
+
+Switching takes 0.35 s of commitment, so "when to switch" is a real decision rather than a reflex.
+
+## Running it
+
+No build step, no dependencies, no assets:
+
+```
+open index.html
+```
+
+That is the whole thing — a single HTML file. Every wall, spike and particle is drawn by code; every sound is synthesized at runtime with the Web Audio API.
+
+## Accessibility work
+
+The first palette looked fine to me (red / green / orange / yellow). Then I ran the colors through color-blindness simulation matrices and measured pairwise RGB distances. Minimum separation with threshold 60:
+
+| Vision | Min distance | Result |
+|---|---|---|
+| Normal | 52.0 | FAIL |
+| Protanopia | 30.2 | FAIL |
+| **Deuteranopia** | **26.3** | FAIL |
+| Tritanopia | 40.2 | FAIL |
+
+Out of four vision types, four failed. The worst pair was not red vs green — it was **orange vs yellow**, at 26.3 under deuteranopia.
+
+The shipped palette separates by **lightness span** instead of hue. Final minimum distances all exceed 145 across the four vision types, and a grayscale + hatch mode was added on top.
+
+## Testing
+
+Rendering bugs do not show up in logic assertions, so the test suite reads pixels back:
+
+```js
+const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+const red = countColor(data, w, h, (r, g, b) => r > 180 && g < 90 && b < 90);
+assert.ok(red > 5000, `spike pixels should exceed 5000, got ${red}`);
+```
+
+35 assertions in total. One of them caught a bug where every logic test passed but the spikes were never drawn — the renderer simply skipped that tile type.
+
+## Known limitation
+
+All accessibility validation so far comes from simulation and computation. The game has **not** yet been playtested by players with actual color vision deficiency. That is the biggest open gap.
+
+## License
+
+MIT
