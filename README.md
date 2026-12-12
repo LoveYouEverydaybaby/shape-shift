@@ -2,6 +2,14 @@
 
 A small puzzle game where **shape is identity**, built so that it stays fully playable when you remove color entirely.
 
+## The same level, two modes
+
+Colour on the left. Colour removed entirely on the right — every piece of information survives as geometry and pattern.
+
+| Normal | Colorblind mode |
+|---|---|
+| ![Normal mode](shot_normal.png) | ![Colorblind mode](shot_colorblind.png) |
+
 ## The idea
 
 Most games carry critical information in color — red is dangerous, green is safe, yellow is a hazard zone. For people with color vision deficiency that is not "less pretty", it is **information loss**. Roughly 300 million people have some form of color blindness.
