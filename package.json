@@ -1,0 +1,13 @@
+{
+  "name": "shape-shift",
+  "version": "1.0.0",
+  "description": "A puzzle game where shape IS identity — fully playable with colour removed.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "node test/serve.mjs",
+    "test": "node test/run.mjs"
+  },
+  "keywords": ["game", "accessibility", "colorblind", "canvas", "puzzle"],
+  "license": "MIT"
+}

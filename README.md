@@ -61,6 +61,46 @@ assert.ok(red > 5000, `spike pixels should exceed 5000, got ${red}`);
 
 35 assertions in total. One of them caught a bug where every logic test passed but the spikes were never drawn — the renderer simply skipped that tile type.
 
+### Running the suite
+
+The tests drive a real headless browser over the Chrome DevTools Protocol — no Puppeteer, no dependencies:
+
+```bash
+npm test
+```
+
+That starts a local static server, launches headless Chrome/Edge, plays the game through every level, and shuts the browser down again. Current result:
+
+```
+================ 汇总 ================
+通过 35/35
+```
+
+Two of those assertions read the framebuffer directly:
+
+```
+PASS  spikes actually rendered       red pixels = 7492 (11.7% of screen)
+PASS  spikes turn dark in CB mode    dark pixels = 16781, red pixels = 0
+```
+
+The suite covers level construction, movement, the shape-switch cooldown, fragile walls, spark collection, crate pushing onto pressure plates, colourblind toggling, enemy chasing, touch controls, and a final check that nothing threw an uncaught exception anywhere.
+
+If your browser lives somewhere unusual, point the suite at it:
+
+```bash
+SHAPE_SHIFT_BROWSER=/path/to/chrome npm test
+```
+
+## Source layout
+
+```
+index.html          the whole game, bundled into one file
+src/game.js         game loop, rendering, input
+src/levels.js       the 8 level definitions
+test/test.mjs       35-assertion acceptance suite (CDP-driven)
+test/serve.mjs      tiny static server, no dependencies
+```
+
 ## Known limitation
 
 All accessibility validation so far comes from simulation and computation. The game has **not** yet been playtested by players with actual color vision deficiency. That is the biggest open gap.
